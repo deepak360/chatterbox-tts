@@ -1,0 +1,17 @@
+services:
+  chatterbox:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - API_KEY=${API_KEY:-devkey123}
+    # GPU support (requires nvidia-container-toolkit installed on the host).
+    # If you don't have an NVIDIA GPU locally, delete this whole "deploy" block
+    # and it'll fall back to CPU (slow, but fine for testing).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
